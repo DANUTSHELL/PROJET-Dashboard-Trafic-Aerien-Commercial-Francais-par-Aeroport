@@ -234,8 +234,8 @@ Cette table sert à annoter les graphiques ; elle n'est pas forcément une dimen
 
 ### 2.5 Périodes : règle de calcul
 
-- [ ] Définir les périodes de `d_temps` : `Avant-crise` (jusqu'à février 2020), `Crise sanitaire` (mars 2020 à décembre 2021, à valider), `Reprise` (à partir de 2022).
-- [ ] Justifier les bornes dans `docs/regles-de-nettoyage.md`.
+- [ ] Définir les périodes de `d_temps` : `Avant-crise` (jusqu'à février 2020), `Crise sanitaire` (mars 2020 à février 2022), `Reprise` (à partir de mars 2022).
+- [ ] Justifier les bornes dans `docs/regles-de-nettoyage.md` (justification APT dans `data/ref/SOURCES.md`).
 
 ---
 
@@ -289,9 +289,9 @@ Critère de validation : les cinq tables sont visibles dans SSMS. Capture d'écr
 - [ ] Vérifier ligne à ligne que chaque table de faits n'est reliée qu'aux dimensions cochées dans la matrice.
 - [ ] Conserver la capture du diagramme pour la soutenance (critère noté : cohérence étoile / matrice).
 
-### 3.6 Créer les vues de contrôle
+### 3.6 Créer les vues de nettoyage et de contrôle
 
-`sql/05_vues_controle.sql` :
+Numérotation des scripts : `01` à `04` pour le socle, `1x` pour les vues de nettoyage (`sql/15_vue_apt_propre.sql` : `stg.v_apt_propre`), `2x` pour l'alimentation des dimensions (`sql/20_dim_temps.sql`, `sql/21_dim_aeroport.sql`, même numéro que le package SSIS correspondant). Les requêtes de contrôle sont dans `sql/controles/ctl_<thème>_<série>.sql` (phase 5).
 
 - [ ] `dw.v_total_annuel_apt`, `dw.v_total_annuel_lsn`, `dw.v_total_annuel_cie` : passagers par année.
 - [ ] `dw.v_ecart_lsn_cie` : différence de passagers entre LSN et CIE par année (attendue à zéro ou presque depuis 2010).
@@ -329,7 +329,7 @@ Critère de validation : nombre de lignes de chaque table `stg` égal au total d
 Ces transformations se font dans les packages de dimensions et de faits, ou dans des vues `stg.v_*_propre` lues par ces packages. Chaque règle est notée dans `docs/regles-de-nettoyage.md`, avec le nombre de lignes concernées : c'est le contenu de la partie nettoyage de la soutenance.
 
 - [ ] Convertir les décimales : remplacer la virgule par un point, puis convertir en `DECIMAL`.
-- [ ] Convertir les comptages en `INT` ; valeur vide → 0, avec comptage des cas.
+- [ ] Convertir les comptages en `INT` ; valeur vide → `NULL` (et non 0), avec comptage des cas.
 - [ ] Supprimer les espaces en début et fin des libellés (les pseudo-membres commencent par un espace : `" AUTRES APT (MT)"`).
 - [ ] Uniformiser la casse et les accents des libellés de pays entre LSN et CIE.
 - [ ] Extraire année et mois de `ANMOIS` (`AAAAMM`).
@@ -370,7 +370,7 @@ Critère de validation : exécution réussie depuis SSMS. Capture du rapport « 
 
 ## Phase 5 — Contrôles de qualité
 
-Requêtes dans `sql/10_controles.sql`, du général au particulier, comme le recommande le cours. Les résultats sont notés dans `docs/controles.md`.
+Requêtes dans `sql/controles/` (un fichier par thème et par série : `ctl_volumetrie_apt.sql`, `ctl_totaux_apt.sql`, `ctl_integrite_apt.sql`…), du général au particulier, comme le recommande le cours. Les résultats sont notés dans `docs/controles.md`.
 
 ### 5.1 Contrôles de volume
 
