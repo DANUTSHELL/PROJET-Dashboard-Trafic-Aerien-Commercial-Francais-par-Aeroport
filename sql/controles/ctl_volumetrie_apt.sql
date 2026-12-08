@@ -1,6 +1,8 @@
 -- Contrôles de volumétrie de la série APT (@DANUTSHELL), étape 5.1.
 -- Valeurs attendues mesurées sur les CSV 1990-2025 (docs/profilage.md, docs/feuille-de-route.md).
 -- Chaque ligne doit afficher OK ; un ECART s'explique dans docs/controles.md.
+-- À lancer après le chargement complet (stg, dimensions et faits) : tant que
+-- dw.f_trafic_aeroport est vide, les contrôles qui lisent les faits affichent ECART.
 
 USE TraficAerien;
 GO

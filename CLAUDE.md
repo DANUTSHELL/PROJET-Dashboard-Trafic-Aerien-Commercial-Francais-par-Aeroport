@@ -6,7 +6,7 @@ Consignes pour l'assistant de code utilisé sur ce dépôt.
 
 Projet BI (IPSA 3IA, 2025-2026) sur le trafic aérien commercial français depuis 1990 (données DGAC, data.gouv.fr) : entrepôt SQL Server, alimentation SSIS, modèle SSAS, tableau de bord Power BI. Projet pédagogique à trois auteurs : @DANUTSHELL, @jules-gillet et @thibault-dlb. Le détail (problématique, cinq cas d'usage, séries retenues, modèle, matrice de bus, grille de décision, limites) est dans `README.md`.
 
-État actuel : seule la documentation existe, avec le dossier `docs/`. Les autres dossiers prévus (`data/raw`, `data/ref`, `sql/`, `ssis/`, `ssas/`, `notebooks/`, `dashboard/`) ne sont pas encore créés.
+État actuel : phases 1 à 3 en cours (branches et PR ouvertes vers `develop`). Existent ou sont en revue : `docs/`, `data/raw`, `data/ref`, `notebooks/` et `sql/` (socle `01` à `04`, vue de nettoyage `15`, dimensions `20` et `21`, contrôles dans `sql/controles/`). Pas encore créés : `ssis/`, `ssas/`, `dashboard/`.
 
 Contraintes du cours (supports dans `C:\Users\thibd\OneDrive\Cours\B3\Systèmes d'aide à la décision + projet`, grille détaillée dans `Projet/notation_projet.pdf`) :
 
