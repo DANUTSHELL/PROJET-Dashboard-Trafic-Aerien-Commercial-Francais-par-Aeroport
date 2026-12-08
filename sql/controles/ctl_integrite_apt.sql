@@ -6,15 +6,21 @@ GO
 
 WITH s AS (  -- valeurs brutes converties comme dans SSIS (virgule décimale)
     SELECT LTRIM(RTRIM(APT)) AS apt,
-           TRY_CAST(APT_PEQ AS INT) AS peq,
+           TRY_CAST(NULLIF(LTRIM(RTRIM(APT_PEQ)), '') AS INT) AS peq,
            TRY_CAST(APT_PAX_dep AS INT) + TRY_CAST(APT_PAX_arr AS INT) + TRY_CAST(APT_PAX_tr AS INT) AS pax,
            TRY_CAST(REPLACE(APT_FRP_dep, ',', '.') AS DECIMAL(12,1)) AS frp_dep,
            TRY_CAST(REPLACE(APT_FRP_arr, ',', '.') AS DECIMAL(12,1)) AS frp_arr
     FROM stg.apt
 ),
 c (controle, attendu, obtenu) AS (
-    SELECT N'Lignes brutes non convertibles', 0,
-           (SELECT COUNT(*) FROM s WHERE peq IS NULL OR pax IS NULL OR frp_dep IS NULL OR frp_arr IS NULL)
+    SELECT N'Lignes brutes non convertibles (vue stg.v_apt_propre)', 0,
+           (SELECT COUNT(*) FROM stg.v_apt_propre
+            WHERE id_temps IS NULL OR code_oaci IS NULL OR code_oaci = N'' OR zone IS NULL
+               OR pax_depart IS NULL OR pax_arrivee IS NULL OR pax_transit IS NULL
+               OR fret_depart_t IS NULL OR fret_arrivee_t IS NULL OR mvt_mixtes IS NULL OR mvt_cargo IS NULL)
+    UNION ALL
+    SELECT N'PEQ brut non convertible', 0,
+           (SELECT COUNT(*) FROM s WHERE peq IS NULL)
     UNION ALL
     SELECT N'Faits rattachés à l''aéroport Inconnu (-1)', 0,
            (SELECT COUNT(*) FROM dw.f_trafic_aeroport WHERE id_aeroport = -1)
@@ -36,7 +42,7 @@ c (controle, attendu, obtenu) AS (
     SELECT N'A2 : noms avec espaces en trop dans d_aeroport', 0,
            (SELECT COUNT(*) FROM dw.d_aeroport WHERE nom <> LTRIM(RTRIM(nom)))
     UNION ALL
-    SELECT N'Aéroports sans région ni catégorie', 0,
+    SELECT N'Aéroports sans région ou sans catégorie', 0,
            (SELECT COUNT(*) FROM dw.d_aeroport
             WHERE id_aeroport <> -1 AND (region IN (N'', N'Inconnue') OR categorie IN (N'', N'Inconnue')))
     UNION ALL

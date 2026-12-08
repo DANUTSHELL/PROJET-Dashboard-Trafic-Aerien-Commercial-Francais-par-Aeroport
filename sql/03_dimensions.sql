@@ -1,6 +1,9 @@
 -- 03 : tables de dimensions (schéma dw), vides sauf le membre « Inconnu » de clé -1.
 -- Clés de substitution numériques sans signification (IDENTITY), sauf d_temps (AAAAMM).
 -- Relançable sans erreur. Les faits pointent vers les dimensions : on les supprime d'abord.
+-- Attention : relancer ce script vide l'entrepôt (dimensions et faits). Il faut ensuite relancer
+-- 04_faits.sql puis tout le chargement (20_dim_temps, 21_dim_aeroport, faits). Pour une simple
+-- mise à jour des dimensions, relancer seulement les scripts 20 et 21, qui utilisent MERGE.
 
 USE TraficAerien;
 GO
